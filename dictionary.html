@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary</title>
+    <link rel="stylesheet" href="dictionary_style.css">
+</head>
+<body>
+    <div class="inner"><h1>DICTIONARY</h1></div>
+    <div class="container">
+            <div class="box">
+                <h2>SEARCH</h2>
+                <input type="text" id="val" placeholder="Enter a word" id="val" class="word">
+                <br>
+                <button class="search" onclick="searchword()" type="submit">Search</button>
+                <div id="output"></div>
+            </div>
+    </div>
+        <!-- <div class="centered"><h1>DICTIONARY APP</h1></div> -->
+        
+    </div>
+    <!--<script>
+        function searchword(){
+        const val=document.getElementById("val").value.trim();
+        const url="https://api.dictionaryapi.dev/api/v2/entries/en/${val}";
+        fetch(url)
+        .then(Response=>Response.json())
+        .then(data => {
+                    if (data.title === "No Definitions Found") {
+                        document.getElementById("output").innerHTML = `<p>No definition found for "${val}".</p>`;
+                        return;
+                    }
+                    const meanings = data[0].meanings;
+                    let output = `<h3>${data[0].word}</h3>`;
+                    meanings.forEach(meaning => {
+                        output += `<p><strong>${meaning.partOfSpeech}:</strong> ${meaning.definitions[0].definition}</p>`;
+                    });
+                    document.getElementById("output").innerHTML = output;
+                })
+    }
+    </script>-->
+    <script>
+    function searchword() {
+        const val = document.getElementById("val").value.trim();
+        const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${val}`; // Use backticks here
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.title === "No Definitions Found") {
+                    document.getElementById("output").innerHTML = `<p>No definition found for "${val}".</p>`;
+                    return;
+                }
+                const meanings = data[0].meanings;
+                let output = `<h3>${data[0].word}</h3>`;
+                meanings.forEach(meaning => {
+                    output += `<p><strong>${meaning.partOfSpeech}:</strong> ${meaning.definitions[0].definition}</p>`;
+                });
+                document.getElementById("output").innerHTML = output;
+            })
+            .catch(error => {
+                document.getElementById("output").innerHTML = `<p>Error fetching data: ${error.message}</p>`;
+            });
+    }
+    </script>
+
+</body>
+</html>
